@@ -1,5 +1,42 @@
-# Vue 3 + Vite
+# Loomly Frontend
 
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+Frontend built with **Vue 3 + Vite**.  
+Provides user authentication (JWT) and profile management by integrating with the Loomly Rails API backend.
 
-Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://vuejs.org/guide/scaling-up/tooling.html#ide-support).
+---
+
+## Requirements
+
+- Node.js >= 18
+- npm (or yarn/pnpm)
+- Loomly Backend running locally on `http://localhost:3000`
+
+---
+
+## Install
+
+```npm install```
+
+# Start app locally
+
+```npm run dev``
+
+## Deploy
+
+```npm run build```
+
+## Structure
+
+src/
+ ├─ components/
+ │   └─ Navbar.vue
+ ├─ views/
+ │   ├─ Login.vue
+ │   ├─ Register.vue
+ │   ├─ Profile.vue
+ │   └─ Logout.vue
+ ├─ services/
+ │   ├─ api.js       # Axios instance
+ │   └─ auth.js      # Auth helpers (login, register, logout, getProfile)
+ └─ router/
+     └─ index.js     # Vue Router setup

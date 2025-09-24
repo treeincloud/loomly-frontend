@@ -1,0 +1,36 @@
+version: "3.9"
+services:
+  backend:
+    build: ./loomly-backend
+    container_name: loomly-backend
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./loomly-backend/.env
+    depends_on:
+      - db
+      - redis
+
+  frontend:
+    build: ./loomly-frontend
+    container_name: loomly-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+  db:
+    image: postgres:15
+    container_name: loomly-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: loomly_development
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7
+    container_name: loomly-redis
+    ports:
+      - "6379:6379"
