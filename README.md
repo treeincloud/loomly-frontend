@@ -19,7 +19,7 @@ Provides user authentication (JWT) and profile management by integrating with th
 
 # Start app locally
 
-```npm run dev``
+```npm run dev```
 
 ## Deploy
 
